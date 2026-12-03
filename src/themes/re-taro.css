@@ -1,68 +1,417 @@
 /* @theme re-taro */
 
 @import "default";
-@import url("https://fonts.googleapis.com/css2?family=Inter&family=Noto+Sans+JP&IBM+Plex+Mono&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap");
 
+/*
+ * Colors
+ * white / black は re-taro/aurelia の MONO_A (GRAY_A) / MONO_50 (GRAY_50) に揃える
+ * https://github.com/re-taro/aurelia/blob/main/src/foundation/styles/tokens/_internal/palettes.ts
+ */
 :root {
-	--bg-main: oklch(17.64% 0.0124 226.09);
-	--fg-main: oklch(85.6% 0.0022 197.12);
-	--fg-secondary: oklch(77.23% 0.0011 197.13);
-	--accent: oklch(72.17% 0.1767 305.5);
+	--re-taro-white: oklch(0.856 0.002 197.116);
+	--re-taro-black: oklch(0.176 0.012 226.092);
+	--re-taro-brand: oklch(0.722 0.177 305.504);
+
+	--re-taro-gray: color-mix(
+		in oklab,
+		var(--re-taro-black) 60%,
+		var(--re-taro-white)
+	);
+	--re-taro-line: color-mix(
+		in oklab,
+		var(--re-taro-black) 25%,
+		var(--re-taro-white)
+	);
+	--re-taro-surface: color-mix(
+		in oklab,
+		var(--re-taro-black) 6%,
+		var(--re-taro-white)
+	);
+	--re-taro-marker: color-mix(
+		in oklab,
+		var(--re-taro-brand) 45%,
+		var(--re-taro-white)
+	);
+}
+
+/* Base */
+section {
+	color-scheme: light;
+
+	--fgColor-default: var(--re-taro-black);
+	--fgColor-muted: var(--re-taro-gray);
+	--fgColor-accent: var(--re-taro-black);
+	--bgColor-default: var(--re-taro-white);
+	--bgColor-muted: var(--re-taro-surface);
+	--borderColor-default: var(--re-taro-line);
+	--borderColor-muted: var(--re-taro-line);
+	--h1-color: var(--re-taro-black);
+	--heading-strong-color: var(--re-taro-black);
+	--header-footer-color: var(--re-taro-gray);
+	--paginate-color: var(--re-taro-gray);
+	--fontStack-sansSerif: "Noto Sans JP", sans-serif;
+	--fontStack-monospace: "IBM Plex Mono", "Noto Sans JP", monospace;
+
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	padding: 56px 72px;
+	font-family: var(--fontStack-sansSerif);
+	font-size: 26px;
+	font-weight: 400;
+	line-height: 1.6;
+	letter-spacing: 0.02em;
+	color: var(--re-taro-black);
+	background: var(--re-taro-white);
+	font-feature-settings: "palt";
+}
+
+/* Heading: ■ 見出し */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0;
+	color: var(--re-taro-black);
+	font-weight: 700;
+	line-height: 1.4;
 }
 
 h1 {
-	color: var(--fg-main);
-	margin-top: 1rem;
-	margin-bottom: 0;
-	line-height: 1.7;
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	font-size: 36px;
+	border: none;
+	padding: 0;
 }
 
-h2 {
-	margin-top: 1rem;
-	margin-bottom: 0;
+h1::before {
+	content: "";
+	flex-shrink: 0;
+	width: 0.6em;
+	height: 0.6em;
+	background: currentColor;
 }
 
 h1 + h2 {
-	margin-top: 0;
+	margin-top: 0.75rem;
 }
 
+h2 {
+	font-size: 28px;
+	border: none;
+	padding: 0;
+}
+
+h3 {
+	font-size: 26px;
+}
+
+h4,
+h5,
+h6 {
+	font-size: 22px;
+	color: var(--re-taro-gray);
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin-top: 1.25rem;
+}
+
+h1 + :not(h2, header, footer),
+h1 + h2 + :not(header, footer),
+h2 + :not(header, footer) {
+	margin-top: 0.5rem;
+}
+
+/* Body */
 p,
 ul,
 ol,
-blockquote {
-	margin-top: 0.5rem;
+blockquote,
+table,
+pre {
+	margin-top: 1rem;
 	margin-bottom: 0;
 }
+
+ul {
+	list-style: square;
+}
+
+ul,
+ol {
+	padding-left: 1.25em;
+}
+
+li + li,
+li > ul,
+li > ol {
+	margin-top: 0.4rem;
+}
+
 li::marker {
-	color: var(--fg-secondary);
+	color: var(--re-taro-black);
+}
+
+ol > li::marker {
+	font-weight: 700;
+}
+
+strong {
+	font-weight: 700;
+	color: var(--re-taro-black);
+}
+
+mark {
+	color: inherit;
+	font-weight: 700;
+	background: linear-gradient(transparent 55%, var(--re-taro-marker) 55%);
+	padding: 0 0.05em;
+}
+
+a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--re-taro-gray);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+s,
+del {
+	color: var(--re-taro-gray);
+}
+
+blockquote {
+	padding: 0 0 0 1rem;
+	color: var(--re-taro-gray);
+	border-left: 4px solid var(--re-taro-line);
+}
+
+hr {
+	height: 1px;
+	background: var(--re-taro-line);
+	border: none;
+}
+
+/* Table: 罫線のみのシンプルな表 */
+table {
+	display: table;
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.8em;
+	line-height: 1.5;
+}
+
+table tr,
+table tr:nth-child(2n) {
+	background: none;
+	border: none;
+}
+
+table th,
+table td {
+	padding: 0.4em 0.6em;
+	text-align: left;
+	vertical-align: top;
+	border: none;
+	border-bottom: 1px solid var(--re-taro-line);
+}
+
+table th {
+	font-weight: 700;
+	border-bottom: 2px solid var(--re-taro-black);
+}
+
+table td:first-child {
+	color: var(--re-taro-gray);
+	font-weight: 700;
+}
+
+/* Code */
+code {
+	font-family: var(--fontStack-monospace);
+	font-size: 0.85em;
+	padding: 0.1em 0.35em;
+	background: var(--re-taro-surface);
+	border-radius: 0;
+}
+
+pre {
+	padding: 0.75em 1em;
+	font-size: 16px;
+	line-height: 1.5;
+	background: var(--re-taro-surface) !important;
+	border: 1px solid var(--re-taro-black);
+	border-radius: 0;
+}
+
+pre > code {
+	padding: 0;
+	font-size: 1em;
+	background: none !important;
+}
+
+/* Image */
+img {
+	background: none !important;
+}
+
+/* Header / Footer / Pagination */
+header,
+footer {
+	font-size: 16px;
+	color: var(--re-taro-gray);
+}
+
+header {
+	top: 20px;
+	right: 72px;
+	left: auto;
+	max-width: 50%;
+	overflow: hidden;
+	text-align: right;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+footer {
+	bottom: 20px;
+	left: 72px;
 }
 
 section::after {
+	right: 72px;
+	bottom: 20px;
+	padding: 0;
+	font-size: 16px;
+	color: var(--re-taro-gray);
 	content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
 }
 
-.columns {
-	color: #232a2c;
+/* Layout utilities */
+.columns,
+.col2 {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1rem;
+	gap: 2rem;
 }
 
-section {
-	font-family: Inter, "Noto Sans JP", sans-serif !important;
-	color: var(--fg-main);
-	background-color: var(--bg-main);
-	--fgColor-accent: var(--accent);
-	--header-footer-color: var(--fg-secondary);
-	--paginate-color: var(--fg-secondary);
-	--fgColor-default: var(--fg-main);
+.col3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
 }
 
-code {
-	font-family: "IBM Plex Mono", monospace !important;
-	font-size: 0.7rem;
+.columns > *,
+.col2 > *,
+.col3 > * {
+	margin-top: 0;
 }
 
-img {
-	background: none !important;
+.muted {
+	color: var(--re-taro-gray);
+}
+
+.small {
+	font-size: 0.75em;
+}
+
+/*
+ * Title slide
+ * <!-- _class: title -->
+ * # タイトル
+ * ## 名前
+ * 所属など
+ */
+section:is(.title, .section) > header {
+	display: none;
+}
+
+section.title {
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+}
+
+section.title h1 {
+	display: block;
+	font-size: 52px;
+	line-height: 1.4;
+}
+
+section.title h1::before {
+	content: none;
+}
+
+section.title h1 + h2 {
+	margin-top: 3.5rem;
+}
+
+section.title h2 {
+	font-size: 22px;
+}
+
+section.title h2 + :not(header, footer) {
+	margin-top: 0.25rem;
+	font-size: 18px;
+	color: var(--re-taro-gray);
+}
+
+/*
+ * Section slide
+ * <!-- _class: section -->
+ * # セクション名
+ */
+section.section {
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+}
+
+section.section h1 {
+	display: block;
+	font-size: 56px;
+	line-height: 1.5;
+}
+
+section.section h1::before {
+	content: none;
+}
+
+section.section h1 + :not(header, footer),
+section.section h2 {
+	margin-top: 1.5rem;
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--re-taro-gray);
+}
+
+/*
+ * Lead slide: 見出しは左上のまま、本文を中央に大きく置くスライド
+ * <!-- _class: lead -->
+ */
+section.lead {
+	justify-content: center;
+}
+
+section.lead > h1 {
+	position: absolute;
+	top: 56px;
+	right: 72px;
+	left: 72px;
+}
+
+section.lead > :is(p, ul, ol) {
+	font-size: 32px;
+	font-weight: 700;
 }

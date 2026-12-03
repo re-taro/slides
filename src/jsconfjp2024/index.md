@@ -7,6 +7,8 @@ header: Storybook との上手な向き合い方を考える
 footer: 2024-11-23 | JSConf JP 2024
 ---
 
+<!-- _class: title -->
+
 # Storybook との上手な向き合い方を考える
 
 ## りんたろー / re-taro
@@ -58,11 +60,7 @@ footer: 2024-11-23 | JSConf JP 2024
 
 # 突然ですが
 
-<style scoped>
-  section h1 {
-    text-align: center;
-  }
-</style>
+<!-- _class: section -->
 
 <!--
 突然ですが、
@@ -72,11 +70,7 @@ footer: 2024-11-23 | JSConf JP 2024
 
 # zero-config 好きですか？
 
-<style scoped>
-  section h1 {
-    text-align: center;
-  }
-</style>
+<!-- _class: section -->
 
 <!--
 みなさんは zero-config が好きですか？
@@ -109,11 +103,7 @@ footer: 2024-11-23 | JSConf JP 2024
 
 # なぜ zero-config の話をしたのか
 
-<style scoped>
-  section h1 {
-    text-align: center;
-  }
-</style>
+<!-- _class: section -->
 
 <!--
 ところで、なんでお前は zer-config の話をしているんだよって思うじゃないですか...
@@ -146,11 +136,7 @@ Storybook のサイトですねぇ的な
 
 # 今日はそんな Storybook のお話をします
 
-<style scoped>
-  section h1 {
-    text-align: center;
-  }
-</style>
+<!-- _class: section -->
 
 <!--
 今日はそんな自称 zero-config な Storybook のお話をします。
