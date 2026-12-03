@@ -3,11 +3,6 @@
 @import "default";
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap");
 
-/*
- * Colors
- * white / black は re-taro/aurelia の MONO_A (GRAY_A) / MONO_50 (GRAY_50) に揃える
- * https://github.com/re-taro/aurelia/blob/main/src/foundation/styles/tokens/_internal/palettes.ts
- */
 :root {
 	--re-taro-white: oklch(0.856 0.002 197.116);
 	--re-taro-black: oklch(0.176 0.012 226.092);
