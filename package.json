@@ -20,9 +20,10 @@
     "build:images": "cpx \"src/**/images/*\" dist",
     "build:pdf": "marp --engine engine.js --pdf --allow-local-files",
     "build": "run-s build:*",
-    "start": "serve dist",
+    "start": "wrangler dev",
     "lint": "eslint .",
-    "fmt": "pnpm run lint --fix"
+    "fmt": "pnpm run lint --fix",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "4.5.1",
@@ -33,6 +34,6 @@
     "eslint-plugin-format": "2.0.1",
     "npm-run-all2": "9.1.0",
     "rimraf": "6.1.4",
-    "serve": "14.2.8"
+    "wrangler": "4.169.1"
   }
 }
