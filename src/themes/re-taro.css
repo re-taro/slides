@@ -62,7 +62,7 @@ section {
 	font-feature-settings: "palt";
 }
 
-/* Heading: ■ 見出し */
+/* Heading */
 h1,
 h2,
 h3,
@@ -76,20 +76,9 @@ h6 {
 }
 
 h1 {
-	display: flex;
-	align-items: center;
-	gap: 0.5em;
 	font-size: 36px;
 	border: none;
 	padding: 0;
-}
-
-h1::before {
-	content: "";
-	flex-shrink: 0;
-	width: 0.6em;
-	height: 0.6em;
-	background: currentColor;
 }
 
 h1 + h2 {
@@ -136,10 +125,6 @@ table,
 pre {
 	margin-top: 1rem;
 	margin-bottom: 0;
-}
-
-ul {
-	list-style: square;
 }
 
 ul,
@@ -339,13 +324,8 @@ section.title {
 }
 
 section.title h1 {
-	display: block;
 	font-size: 52px;
 	line-height: 1.4;
-}
-
-section.title h1::before {
-	content: none;
 }
 
 section.title h1 + h2 {
@@ -374,13 +354,8 @@ section.section {
 }
 
 section.section h1 {
-	display: block;
 	font-size: 56px;
 	line-height: 1.5;
-}
-
-section.section h1::before {
-	content: none;
 }
 
 section.section h1 + :not(header, footer),

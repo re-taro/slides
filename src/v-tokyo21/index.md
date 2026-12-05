@@ -65,7 +65,9 @@ What do these tools have in common?
 **JavaScript(TypeScript)で実装されているという点**
 -->
 
-## All implemented in JavaScript(TypeScript)
+<!-- _class: section -->
+
+# All implemented in JavaScript(TypeScript)
 
 ---
 
@@ -101,7 +103,9 @@ What do these tools have in common?
 **RustやGoで実装されているという点**
 -->
 
-## All implemented in Rust or Go
+<!-- _class: section -->
+
+# All implemented in Rust or Go
 
 ---
 
@@ -132,6 +136,8 @@ Rust が JS ツールチェインの実装言語として選ばれる理由は�
 
 ## Oxc ってなんでしょう？
 -->
+
+<!-- _class: section -->
 
 # What is Oxc?
 
