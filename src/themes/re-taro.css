@@ -256,10 +256,8 @@ footer {
 header {
 	top: 20px;
 	right: 72px;
-	left: auto;
-	max-width: 50%;
+	left: 72px;
 	overflow: hidden;
-	text-align: right;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
