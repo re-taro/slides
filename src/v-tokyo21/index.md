@@ -7,6 +7,8 @@ header: Can oxc be the next generation JS toolchain development platform?
 footer: 2024-07-26 | Vue.js v-tokyo Meetup #21
 ---
 
+<!-- _class: title -->
+
 # Can oxc be the next generation JS toolchain development platform?
 
 ## りんたろー / re-taro
@@ -63,7 +65,9 @@ What do these tools have in common?
 **JavaScript(TypeScript)で実装されているという点**
 -->
 
-## All implemented in JavaScript(TypeScript)
+<!-- _class: section -->
+
+# All implemented in JavaScript(TypeScript)
 
 ---
 
@@ -99,7 +103,9 @@ What do these tools have in common?
 **RustやGoで実装されているという点**
 -->
 
-## All implemented in Rust or Go
+<!-- _class: section -->
+
+# All implemented in Rust or Go
 
 ---
 
@@ -130,6 +136,8 @@ Rust が JS ツールチェインの実装言語として選ばれる理由は�
 
 ## Oxc ってなんでしょう？
 -->
+
+<!-- _class: section -->
 
 # What is Oxc?
 
@@ -250,7 +258,7 @@ Lean architecture, Oxc achieves high-performance processing.
 memo: compact_str に関する記述がドキュメントにあるが、現在 Oxc は oxc_span 以外で使用していない。なぜなら bumpalow と組み合わせるとメモリリークすることが判明したから
 -->
 
-<style scopde>
+<style scoped>
   h2 {
     margin-bottom: 0;
   }
@@ -300,7 +308,7 @@ fn no_bloat_enum_sizes() {
 ```
 -->
 
-<style scopde>
+<style scoped>
   h2 {
     margin-bottom: 0;
   }

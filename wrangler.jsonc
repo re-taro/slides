@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "slides",
+  "compatibility_date": "2026-11-29",
+  "routes": [
+    {
+      "pattern": "slides.re-taro.dev",
+      "custom_domain": true
+    }
+  ],
+  // 本番はカスタムドメインのみで配信する。PR プレビューは preview URL (pr-<番号>-slides.<subdomain>.workers.dev) を使う
+  "workers_dev": false,
+  "preview_urls": true,
+  // Worker スクリプトは持たず、marp でビルドした静的ファイルだけを配信する
+  "assets": {
+    "directory": "./dist"
+  }
+}
