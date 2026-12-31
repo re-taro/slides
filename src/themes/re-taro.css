@@ -7,6 +7,7 @@
 	--re-taro-white: oklch(0.856 0.002 197.116);
 	--re-taro-black: oklch(0.176 0.012 226.092);
 	--re-taro-brand: oklch(0.722 0.177 305.504);
+	--re-taro-avatar: oklch(0.735 0.028 159.33);
 
 	--re-taro-gray: color-mix(
 		in oklab,
@@ -60,6 +61,8 @@ section {
 	color: var(--re-taro-black);
 	background: var(--re-taro-white);
 	font-feature-settings: "palt";
+	/* 日本語を文節の区切りで折り返す (html に lang="ja" が必要) */
+	word-break: auto-phrase;
 }
 
 /* Heading */
@@ -76,6 +79,7 @@ h6 {
 }
 
 h1 {
+	text-wrap: balance;
 	font-size: 36px;
 	border: none;
 	padding: 0;
@@ -382,4 +386,44 @@ section.lead > h1 {
 section.lead > :is(p, ul, ol) {
 	font-size: 32px;
 	font-weight: 700;
+}
+
+/*
+ * Whoami slide: 右側をアイコンと同じ色のパネルにし、アイコンを置く
+ * <!-- _class: whoami -->
+ * # re-taro
+ * - 所属など
+ */
+section.whoami {
+	/* 右パネルの幅 (スライド幅に対する比率) */
+	--whoami-panel: 0.4;
+	--whoami-avatar-size: 400px;
+
+	justify-content: center;
+	padding-right: calc(var(--whoami-panel) * 100% + 72px);
+	/*
+	 * background-position の % は (スライド幅 - 画像幅) 基準なので、
+	 * パネル中央に置くために画像幅分を補正する
+	 */
+	background:
+		url("https://www.gravatar.com/avatar/f5045a9d071851c6df1f9ff780edbe04?s=800")
+			no-repeat
+			calc(
+				(1 - var(--whoami-panel) / 2) * 100% + (0.5 - var(--whoami-panel) / 2) *
+					var(--whoami-avatar-size)
+			)
+			center / var(--whoami-avatar-size),
+		linear-gradient(
+			to right,
+			var(--re-taro-white) calc((1 - var(--whoami-panel)) * 100%),
+			var(--re-taro-avatar) 0
+		);
+}
+
+section.whoami > header {
+	right: calc(var(--whoami-panel) * 100% + 72px);
+}
+
+section.whoami::after {
+	color: var(--re-taro-black);
 }
